@@ -11,7 +11,7 @@ validation checks.
 
 ## Publication revision in progress
 
-The manuscript is now a **49-page pre-submission review draft v0.2** with reader-first sections and the canonical SOE construct. The PDF in `paper/build/CRM_revised.pdf` was rebuilt from the v0.2 source and passed 49/49 automated render/geometry checks and visual contact-sheet review. It is **not an author-approved journal/preprint submission**. The earlier 41-page edition and prior verification receipts remain recoverable from tagged historical commits rather than being relabeled as v0.2 results. The new canonical measurement profile and examples are suffixed `_soe` / `v0.2`; see [SOE migration notes](docs/SOE_MIGRATION_V02.md) and [v0.2 review QA](verification/PUBLICATION_V02_REVIEW_QA.md).
+The v0.2 manuscript uses the canonical **Security Operations Effectiveness (SOE)** construct and is a pre-submission review draft, **not** an author-approved journal or preprint submission. The current branch PDF is rebuilt from its LaTeX source and checked for page renderability, canonical SOE/RRAS names, and embedded title/author metadata. The earlier 41-page edition is retained at the immutable `main` commit [`0ed3d9e`](https://github.com/jmsbooth/cyber-risk-posture-model/tree/0ed3d9ef9ab52627068abeccebf100b58dc4e308); it must not be confused with the SOE revision. The filenames `CRM_revised.tex` and `CRM_revised.pdf` are legacy repository paths retained for compatibility; **CRPI** is the research model's name, not CRM. Historical v0.1 calibration and verification fixtures retain historical field names deliberately. See [SOE migration notes](docs/SOE_MIGRATION_V02.md) and [v0.2 review QA](verification/PUBLICATION_V02_REVIEW_QA.md).
 
 ## Start here
 
