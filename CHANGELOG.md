@@ -18,15 +18,15 @@ The CRPI repository follows [Semantic Versioning 2.0.0](https://semver.org/) wit
 
 | Date | Commit or PR | Scope |
 | --- | --- | --- |
-| 2026-08-31 | Initial commit \`69b53092f58d\` | Research repository initialized |
-| 2026-09-01–02 | \`ae2fabd0f3fb\`, \`6752d3a32162\` | Initial paper and scope-aware calculation walkthrough |
+| 2026-08-31 | Initial commit `69b53092f58d` | Research repository initialized |
+| 2026-09-01–02 | `ae2fabd0f3fb`, `6752d3a32162` | Initial paper and scope-aware calculation walkthrough |
 | 2026-10-22 | PRs #1, #2, #3 | Lean proof phases A/B/C: boundedness, aggregation, direction, and persistence |
 | 2026-10-22 | PR #4 | Phase D reference/Decimal conformance and scoped proof acceptance |
 | 2026-10-23 | PRs #6, #7 | Source-matched 39/41-page PDFs, operational inputs and synthetic stress evidence |
 | 2026-10-24 | PRs #8, #10 | Provisional 15-input measurement pilot, preregistration tooling, guarded private intake |
-| 2026-10-25 | PR #11, merge \`0ed3d9e\` | Prospective partner qualification and field-measurement preparation merged into \`main\` |
+| 2026-10-25 | PR #11, merge `0ed3d9e` | Prospective partner qualification and field-measurement preparation merged into `main` |
 | 2026-10-28–12-09 | Draft PR #14 | Unmerged SOE rename, manuscript redesign, 49-page PDF and formal/numerical tests |
 
-Historical commit dates describe when development happened. These entries intentionally **do not** invent \`0.x\` or \`1.x\` releases that never existed.
+Historical commit dates describe when development happened. These entries intentionally **do not** invent `0.x` or `1.x` releases that never existed.
 
 <!-- Upon approved publication, move the applicable Unreleased items into a dated ## [1.0.0] entry and record the immutable tag, commit, PDF SHA-256 and approvals. -->
