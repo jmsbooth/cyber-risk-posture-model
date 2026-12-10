@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from scripts.check_versioning import (
-    DOCUMENT_VERSION_RE, check_release, read_version, validate_semver
+    DOCUMENT_VERSION_RE, PDF_MARKED_VERSION_RE, check_release, read_version, validate_semver
 )
 
 class SemVerTests(unittest.TestCase):
@@ -39,6 +39,14 @@ class SemVerTests(unittest.TestCase):
         self.assertNotIn(read_version(), src)
         self.assertIsNotNone(DOCUMENT_VERSION_RE.search("v1.0.0"))
         self.assertIsNone(DOCUMENT_VERSION_RE.search("draft v0.2"))
+
+    def test_pdf_heading_numbers_are_not_versions(self):
+        for text in ("5.1.1  Purpose", "8.6.1 Calibration", "0.60.4 Graph tick labels"):
+            with self.subTest(text=text):
+                self.assertIsNone(PDF_MARKED_VERSION_RE.search(text))
+        self.assertIsNotNone(PDF_MARKED_VERSION_RE.search("Release 1.0.0"))
+        self.assertIsNotNone(PDF_MARKED_VERSION_RE.search("version: 1.0.1234"))
+        self.assertIsNotNone(PDF_MARKED_VERSION_RE.search("v1.0.0-rc.2"))
 
     def test_metadata_is_source(self):
         with tempfile.TemporaryDirectory() as d:

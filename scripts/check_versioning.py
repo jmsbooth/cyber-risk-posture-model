@@ -19,6 +19,15 @@ DOCUMENT_VERSION_RE = re.compile(
     rf"(?:-{IDENT}(?:\.{IDENT})*)?(?:\+{BUILD})?"
 )
 
+# Rendered PDFs contain heading numbers such as 5.1.1 and plot tick sequences
+# such as 0.60.4. Only treat explicitly labeled releases as SemVer in extracted
+# PDF text. The LaTeX SOURCE remains subject to the broader strict check above.
+PDF_MARKED_VERSION_RE = re.compile(
+    rf"(?:\b(?:version|release|semver)[ \t]*[:=]?[ \t]*v?|(?<![A-Za-z0-9])v)"
+    rf"{NUM}\.{NUM}\.{NUM}(?:-{IDENT}(?:\.{IDENT})*)?(?:\+{BUILD})?",
+    flags=re.IGNORECASE,
+)
+
 
 def validate_semver(value: str) -> re.Match[str]:
     match = SEMVER_RE.fullmatch(value)
@@ -75,7 +84,7 @@ def check_release(*, root: Path = ROOT, tag: str | None = None,
             info = doc.metadata or {}
             metadata = "\n".join(str(info.get(k) or "") for k in
                                  ("title", "author", "subject", "keywords"))
-            if DOCUMENT_VERSION_RE.search(rendered + "\n" + metadata):
+            if PDF_MARKED_VERSION_RE.search(rendered + "\n" + metadata):
                 raise ValueError("Repository-style SemVer found in PDF text or metadata")
             if version in rendered or version in metadata:
                 raise ValueError("Current repository version found in PDF")
