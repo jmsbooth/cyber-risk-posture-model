@@ -24,6 +24,12 @@
 \geometry{margin=1in}
 
 \newcommand{\clip}{\operatorname{clip}}
+\hypersetup{
+  pdftitle={A Dynamic, Decomposable Operational Cyber Risk Posture Index},
+  pdfauthor={James Booth},
+  pdfsubject={CRPI mathematical specification, synthetic verification, and measurement methodology},
+  pdfkeywords={CRPI, cyber risk posture, Security Operations Effectiveness, SOE, formal verification}
+}
 
 \title{A Dynamic, Decomposable Operational Cyber Risk Posture Index}
 \author{James Booth}
@@ -101,7 +107,7 @@ The paper makes five specific contributions:
     stock-flow persistence rather than relying on discretionary top-level weights;
   \item it provides measurement, coverage, uncertainty, and governance interfaces for
     mapping heterogeneous telemetry into stable normalized constructs; and
-  \item it demonstrates how AI-era changes in public threat signals can be represented
+  \item it demonstrates how changes involving artificial intelligence (AI) in public threat signals can be represented
     without treating temporal correlation as proof that AI produced the observed
     change.
 \end{enumerate}
@@ -133,8 +139,9 @@ semantics and equation form, not to universal calibration coefficients.
   \item \textbf{Technology-Agnostic Governing Structure}: The equations do not depend on
     a particular product, platform, control catalog, or architecture. New technologies
     change evidence and calibration, not the role of the governing constructs.
-  \item \textbf{Framework Agnosticism}: Inputs may be derived from NIST, ISO, CIS,
-    sector-specific standards, or internal control models without altering the governing
+  \item \textbf{Framework Agnosticism}: Inputs may be derived from the National Institute of Standards and Technology (NIST),
+    International Organization for Standardization (ISO), Center for Internet
+    Security (CIS), sector-specific standards, or internal control models without altering the governing
     equations.
   \item \textbf{Temporal Persistence}: Risk posture is time-dependent. The CRPI models
     both instantaneous residual exposure and a bounded stock of unresolved exposure
@@ -207,7 +214,7 @@ describes the potential harm to confidentiality, integrity, and availability.
 \emph{Continuous Monitoring (CM)} describes how reliably the scoped environment is
 observed. \emph{Security Operations Effectiveness (SOE)} describes the demonstrated
 ability to detect, respond, contain, remediate, and make changes safely.
-\emph{Resilience and Risk Assurance (RRAS)} represents recovery, continuity, and
+\emph{Resilience and Risk Assurance Score (RRAS)} represents recovery, continuity, and
 assurance over dependencies. A single reporting resilience score can be useful for
 summaries, but the model also asks which resilience capabilities are relevant to each
 type of consequence.
@@ -529,8 +536,9 @@ than as an independent top-level risk multiplier.
 This paper does \emph{not} infer that observed increases in vulnerability publication,
 known exploitation, or other cyber activity were produced by AI. Temporal association
 does not identify the source of an observed change. Public cyber datasets are affected by multiple confounders,
-including changes in vulnerability reporting, growth in the CVE Numbering Authority
-(CNA) ecosystem, vendor disclosure practice, CISA collection and catalog policy,
+including changes in vulnerability reporting, growth in the Common Vulnerabilities and Exposures (CVE) program and its
+CVE Numbering Authority (CNA) ecosystem, vendor disclosure practice,
+Cybersecurity and Infrastructure Security Agency (CISA) collection and catalog policy,
 security-research activity, and the underlying installed technology base. The purpose
 of the following illustration is narrower: to show how an externally observed
 acceleration or change signal would enter TE and propagate through the unchanged CRPI
@@ -539,7 +547,7 @@ equations.
 \subsubsection{Public-Data AI-Era Illustration}
 Figure~\ref{fig:ai-public-crpi} uses two descriptive public signals. Annual CVE
 publication volume is normalized as a discovery/reporting-pressure proxy using official
-CVE Program annual totals \cite{cve-metrics}. CISA KEV additions are normalized as an
+CVE Program annual totals \cite{cve-metrics}. CISA Known Exploited Vulnerabilities (KEV) catalog additions are normalized as an
 observed-exploitation catalog proxy using the CISA KEV \texttt{dateAdded} field
 \cite{cisa-kev,cisa-kev-data}. Because the KEV catalog launched with substantial
 historical backfill, only 2023--2025 additions are used in the composite illustration.
@@ -651,7 +659,7 @@ risk.
 
 SOE is intentionally defined as an outcome-oriented capability rather than a
 measurement of specific tools, team structures, or processes. This ensures
-applicability across traditional IT operations, DevOps, SecOps, and future
+applicability across traditional information technology (IT) operations, DevOps, SecOps, and future
 engineering paradigms.
 
 \subsubsection{Construct Definition}
@@ -687,8 +695,9 @@ SOE captures four stable operational invariants:
     effectiveness.
 \end{enumerate}
 
-The construct is intentionally outcome-oriented. SOE does not require a particular SOC
-model, ticketing platform, CI/CD toolchain, or staffing structure. A centralized
+The construct is intentionally outcome-oriented. SOE does not require a particular security operations center (SOC)
+model, ticketing platform, continuous integration/continuous delivery (CI/CD)
+toolchain, or staffing structure. A centralized
 security operations center, a product-aligned SecOps model, and a highly automated
 cloud-native operation can all score well if they demonstrate the same underlying
 capability: fast recognition, disciplined response, safe change, and continuous
@@ -733,9 +742,9 @@ supply-chain transparency artifacts. The recommended discrete inputs are:
   Discrete input & Recommended evidence or input & Normalization & Cadence \\
   \midrule
   \endhead
-  Detection timeliness & MTTD or equivalent time from observable event to validated detection. & Lower time is better. & Event-driven \\
+  Detection timeliness & Mean time to detect (MTTD) or equivalent time from observable event to validated detection. & Lower time is better. & Event-driven \\
   Response and containment time & Time from validated detection to containment or safe response. & Lower time is better. & Event-driven \\
-  Remediation and patch time & MTTP or equivalent time from actionable finding to verified remediation. & Lower time is better. & Event-driven \\
+  Remediation and patch time & Mean time to patch (MTTP) or equivalent time from actionable finding to verified remediation. & Lower time is better. & Event-driven \\
   Change failure rate & Failed, rolled-back, emergency, or security-regressing changes relative to total changes. & Lower rate is better. & Per change/release \\
   Mitigation throughput & Volume and timeliness of completed triage, containment, remediation, and validation work. & Higher verified throughput is better. & Daily/weekly \\
   Preventive quality coverage & Fraction of changes and controls receiving required tests, reviews, and security gates. & Higher coverage is better. & Per change/release \\
@@ -816,7 +825,7 @@ continuity artifacts, supply-chain and dependency assurance artifacts, and gover
 records. The recommended discrete inputs are:
 
 \begin{longtable}{P{0.18\textwidth} P{0.35\textwidth} P{0.18\textwidth} P{0.17\textwidth}}
-  \caption{Recommended discrete inputs for Resilience and Risk Assurance}\\
+  \caption{Recommended discrete inputs for Resilience and Risk Assurance Score (RRAS)}\\
   \toprule
   Discrete input & Recommended evidence or input & Primary capability & Cadence \\
   \midrule
@@ -825,7 +834,8 @@ records. The recommended discrete inputs are:
   Discrete input & Recommended evidence or input & Primary capability & Cadence \\
   \midrule
   \endhead
-  Recoverability capability & Restore tests, recovery exercises, RTO/RPO performance, and verified recovery dependencies. & Recovery & Event or scheduled \\
+  Recoverability capability & Restore tests, recovery exercises, recovery time objective (RTO) and recovery point objective (RPO)
+performance, and verified recovery dependencies. & Recovery & Event or scheduled \\
   Redundancy and failover coverage & Independent capacity, failover paths, test results, and coverage of critical components. & Continuity & Daily or scheduled \\
   Diversity and independence & Common-mode dependency concentration across providers, regions, platforms, and teams. & Fault tolerance & Change or review \\
   Dependency transparency and provenance & Authoritative dependency inventory, lineage, ownership, component provenance, and change visibility. & Assurance & Change-driven \\
@@ -1135,7 +1145,7 @@ measurement roles.
   CM & Ability to know & telemetry coverage, freshness, integrity, drift detection & weighted sum & optional smoothing \\
   CS & Consequence of failure & sensitivity, criticality, derived sensitivity, availability impact & weighted sum & slow-moving, change-driven \\
   TE & Susceptibility to attack & attack surface, exploitability, identity exposure, intel relevance & regularized geometric + EWMA & moderately volatile \\
-  SOE & Ability to act & MTTD, MTTR, MTTP, change safety, throughput, quality checks & weighted sum & event-driven, optional smoothing \\
+  SOE & Ability to act & detection, response and remediation latency, change safety, throughput, quality checks & weighted sum & event-driven, optional smoothing \\
   RRAS & Ability to survive & recoverability, redundancy, diversity, provenance, trustworthiness & scalar regularized geometric plus domain projections & slow-moving, structural updates \\
   \bottomrule
 \end{longtable}
@@ -2243,14 +2253,17 @@ They generally do not prescribe one continuously updated, bounded organizational
 posture equation. CRPI is positioned as a framework-compatible mathematical layer above
 such governance systems, not a replacement for them.
 
-Quantitative cyber-risk approaches including FAIR and economics-oriented literature
+Quantitative cyber-risk approaches including Factor Analysis of Information Risk
+(FAIR) and economics-oriented literature
 provide rigorous reasoning about loss-event frequency, magnitude, uncertainty, and
 investment trade-offs \cite{fair-book,openfair-bok,gordon-loeb,biener-eling-wirfs,he-jin-li}.
 CRPI addresses a different question. It does not estimate financial loss or breach
 probability; it targets a continuously updateable operational posture signal that may
 serve as evidence for downstream scenario or financial analysis.
 
-Vulnerability and exploitability approaches including CVSS, EPSS, CISA KEV, and SSVC
+Vulnerability and exploitability approaches including the Common Vulnerability
+Scoring System (CVSS), Exploit Prediction Scoring System (EPSS), the CISA KEV
+catalog, and Stakeholder-Specific Vulnerability Categorization (SSVC)
 provide actionable signals at vulnerability granularity
 \cite{cvss31,cvss40,epss,cisa-kev,cisa-ssvc}. CRPI treats such values as possible TE
 evidence rather than complete organization-level posture measures.
@@ -2591,7 +2604,7 @@ The baseline supplementary table set should contain the following construct and 
   \item \textbf{TE}: attack-surface exposure and exploitability signal;
   privilege/identity exposure; threat-intelligence relevance; and control-bypass
   potential.
-  \item \textbf{SOE}: MTTD, MTTR, MTTP, change failure rate, deployment regularity,
+  \item \textbf{SOE}: MTTD, response and containment latency, MTTP, change failure rate, deployment regularity,
   preventive quality coverage, and supply-chain execution assurance.
   \item \textbf{RRAS}: recoverability, redundancy/failover, diversity, dependency
   transparency, dependency trust, and assured change integrity.
