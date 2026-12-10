@@ -13,6 +13,8 @@ Pre-release candidates for that initial stable version proceed as `1.0.0-rc.1`, 
 
 **The manuscript and its PDF must never display or embed this repository SemVer in any title, author field, abstract, equation, figure, footer, citation, metadata, or other visible content.** Manuscript identity is the paper title, author, date, and archived source/PDF checksum. Its legacy editorial `v0.2` notation is not a SemVer release, and filenames such as `CRM_revised.pdf` or `config/*_v0.2.json` are historical artifact identifiers rather than current distribution versions. Version-tagged GitHub Releases provide the connection between repository SemVer and immutable paper binaries.
 
+**Python packaging note:** When a wheel is built, Python's PEP 440 metadata normalization represents the SemVer prerelease `1.0.0-rc.1` as `1.0.0rc1` in the wheel filename and installed metadata. This is the same prerelease, not a second repository version or a release. The canonical Git version remains the literal value in `pyproject.toml`, and a Git tag (when authorized) uses its exact `v`-prefixed SemVer form.
+
 ## 2. Public compatibility contract
 
 After 1.0.0, the following interfaces together constitute the published CRPI API:
