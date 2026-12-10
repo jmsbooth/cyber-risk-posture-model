@@ -9,6 +9,10 @@ validation checks.
 > empirically validated. CRPI is an operational posture index, not a breach probability,
 > financial-loss estimate, or security guarantee.
 
+## Repository release versioning
+
+The distribution's canonical [SemVer](https://semver.org/) is read from `pyproject.toml`. The current unpublished milestone is **1.0.0-rc.1**; the first approved stable publication/repository release is reserved for **1.0.0**. [Versioning and public API policy](docs/VERSIONING.md), [change history](CHANGELOG.md), and [initial release gates](docs/INITIAL_RELEASE_1.0.0_CHECKLIST.md) document how the work advances. The paper/PDF remains **SemVer-neutral**; version identity belongs in repository tags, release notes and source/PDF hashes, not in the manuscript. Scientific calibration profile identifiers and historical evidence version labels are independent of distribution SemVer.
+
 ## Publication revision in progress
 
 The v0.2 manuscript uses the canonical **Security Operations Effectiveness (SOE)** construct and is a pre-submission review draft, **not** an author-approved journal or preprint submission. The current branch PDF is rebuilt from its LaTeX source and checked for page renderability, canonical SOE/RRAS names, and embedded title/author metadata. The earlier 41-page edition is retained at the immutable `main` commit [`0ed3d9e`](https://github.com/jmsbooth/cyber-risk-posture-model/tree/0ed3d9ef9ab52627068abeccebf100b58dc4e308); it must not be confused with the SOE revision. The filenames `CRM_revised.tex` and `CRM_revised.pdf` are legacy repository paths retained for compatibility; **CRPI** is the research model's name, not CRM. Historical v0.1 calibration and verification fixtures retain historical field names deliberately. See [SOE migration notes](docs/SOE_MIGRATION_V02.md) and [v0.2 review QA](verification/PUBLICATION_V02_REVIEW_QA.md).
