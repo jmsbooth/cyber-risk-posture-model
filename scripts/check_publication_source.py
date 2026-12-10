@@ -15,6 +15,15 @@ assert r"\date{\today}" not in source, "unstable publication date"
 assert "SOE(t)" in source and "Security Operations Effectiveness" in source
 assert r'\widetilde{U}' not in source, 'obsolete USOM primitive symbol persists'
 assert r'\widetilde{SOE}' in source, 'canonical SOE primitive symbol missing'
+assert r"\emph{Resilience and Risk Assurance Score (RRAS)}" in source, "RRAS first use must include Score"
+assert r"\caption{Recommended discrete inputs for Resilience and Risk Assurance Score (RRAS)}" in source, "RRAS table name drift"
+assert "Cyber Risk Metric" not in source, "obsolete CRPI project name"
+assert "MTTR" not in source, "ambiguous MTTR acronym should be defined or avoided"
+assert "pdfauthor={James Booth}" in source, "PDF author metadata unspecified"
+assert "pdftitle={A Dynamic, Decomposable Operational Cyber Risk Posture Index}" in source, "PDF title metadata incorrect"
+assert "mean time to detect (MTTD)" in source.lower(), "MTTD missing definition"
+assert "mean time to patch (MTTP)" in source.lower(), "MTTP missing definition"
+
 
 order = (
     r"\section{Conceptual Architecture of CRPI}",
